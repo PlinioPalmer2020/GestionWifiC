@@ -1,0 +1,112 @@
+<Window x:Class="GestionWifiC.Views.RegistroUsuarioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Crear Nuevo Usuario"
+        Width="540" Height="640"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BgBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Border Style="{StaticResource CardBorder}" Margin="20" Padding="24">
+            <StackPanel>
+                <TextBlock Text="Crear Nuevo Usuario" FontSize="20" FontWeight="Bold" Foreground="#0F172A"/>
+                <TextBlock Text="Tu información, módems y dispositivos serán privados para tu cuenta." FontSize="12" Foreground="{StaticResource MutedTextBrush}" Margin="0,2,0,16"/>
+
+                <TextBlock Text="1. Datos de la Cuenta" FontWeight="Bold" Foreground="#2563EB" Margin="0,0,0,8"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Usuario *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtUsuario" Style="{StaticResource ModernInput}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Nombre del Negocio" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtNegocio" Style="{StaticResource ModernInput}" Text="Mi Colmado"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Contraseña *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <PasswordBox x:Name="PwdPass" Style="{StaticResource ModernPassword}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Confirmar Contraseña *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <PasswordBox x:Name="PwdConfirm" Style="{StaticResource ModernPassword}"/>
+                    </StackPanel>
+                </Grid>
+
+                <Separator Margin="0,18,0,14" Background="#E2E8F0"/>
+
+                <TextBlock Text="2. Configuración del Primer Módem y Red Wi-Fi" FontWeight="Bold" Foreground="#2563EB" Margin="0,0,0,8"/>
+
+                <TextBlock Text="Alias del Módem *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtModemAlias" Style="{StaticResource ModernInput}" Text="Módem Principal Claro" Margin="0,0,0,10"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Nombre de la Red Wi-Fi (SSID)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtWifiSsid" Style="{StaticResource ModernInput}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Contraseña de la Red Wi-Fi" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtWifiPass" Style="{StaticResource ModernInput}"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="IP del Módem" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtModemIp" Style="{StaticResource ModernInput}" Text="10.0.0.1"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Modelo del Módem" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtModemModelo" Style="{StaticResource ModernInput}" Text="HG8245H5"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Usuario del Módem" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtModemUsuario" Style="{StaticResource ModernInput}" Text="root"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Contraseña del Módem" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <PasswordBox x:Name="PwdModemPass" Style="{StaticResource ModernPassword}"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock x:Name="TxtError" Foreground="{StaticResource DangerBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                    <Button Content="Cancelar" Style="{StaticResource SecondaryButton}" Width="100" Margin="0,0,10,0" Click="BtnCancelar_Click"/>
+                    <Button x:Name="BtnGuardar" Content="Crear Cuenta" Style="{StaticResource PrimaryButton}" Width="140" Click="BtnGuardar_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Window>

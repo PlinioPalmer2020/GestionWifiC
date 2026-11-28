@@ -1,0 +1,46 @@
+<UserControl x:Class="GestionWifiC.Views.Pages.BackupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="780" HorizontalAlignment="Left">
+            <TextBlock Text="Respaldo y Migración de Datos" FontSize="20" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,14"/>
+
+            <!-- Exportar Excel -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="1. Exportar Respaldo Completo a Excel (.xlsx)" FontSize="15" FontWeight="Bold" Foreground="#2563EB"/>
+                    <TextBlock Text="Exporta tu usuario, todos tus módems (SSID, IP, credenciales) y todos tus dispositivos (incluyendo fotos en Base64) en un solo archivo Excel."
+                               Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" Margin="0,4,0,12"/>
+                    <CheckBox Content="Incluir contraseñas de Wi-Fi y Módem en el archivo Excel" IsChecked="{Binding IncluirPasswordsEnExcel}" Margin="0,0,0,12"/>
+                    <Button Content="Exportar a Excel (.xlsx)" Style="{StaticResource PrimaryButton}" Width="210" HorizontalAlignment="Left" Command="{Binding ExportarExcelCommand}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Importar Excel -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="2. Restaurar / Importar desde Excel (.xlsx)" FontSize="15" FontWeight="Bold" Foreground="#16A34A"/>
+                    <TextBlock Text="Carga un respaldo previo en Excel para restaurar tus módems, dispositivos y fotos dentro de tu cuenta actual sin duplicar direcciones MAC."
+                               Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" Margin="0,4,0,12"/>
+                    <Button Content="Importar desde Excel (.xlsx)" Style="{StaticResource SuccessButton}" Width="220" HorizontalAlignment="Left" Command="{Binding ImportarExcelCommand}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Importar TXT manual -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="3. Importar Lista Manual desde Archivo .TXT" FontSize="15" FontWeight="Bold" Foreground="#0F172A"/>
+                    <TextBlock Text="Migra tu archivo de texto actual (como 'ips de usuario del wifi de colmado glen.txt') hacia el módem activo. Normaliza MACs automáticamente y detecta dispositivos comentados como quitados."
+                               Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                    <CheckBox Content="Actualizar también el nombre de red Wi-Fi y contraseña si se detectan en la primera línea" IsChecked="{Binding ActualizarWifiDesdeTxt}" Margin="0,0,0,12"/>
+                    <Button Content="Importar Archivo .TXT al Módem Activo" Style="{StaticResource SecondaryButton}" Width="260" HorizontalAlignment="Left" Command="{Binding ImportarTxtCommand}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}" Background="#EFF6FF" BorderBrush="#BFDBFE"
+                    Visibility="{Binding MensajeEstado, Converter={StaticResource StringNotEmptyToVisibility}}">
+                <TextBlock Text="{Binding MensajeEstado}" Foreground="#1E40AF" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

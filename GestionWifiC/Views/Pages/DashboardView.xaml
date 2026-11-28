@@ -1,0 +1,118 @@
+<UserControl x:Class="GestionWifiC.Views.Pages.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header & Sync Banner -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,14" Padding="14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Dispositivos Conectados en Tiempo Real" FontSize="17" FontWeight="Bold" Foreground="#0F172A"/>
+                    <TextBlock Text="{Binding EstadoConexion}" FontSize="12" Foreground="{StaticResource MutedTextBrush}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding MensajeAccion}" FontSize="12" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold" Margin="0,4,0,0"
+                               Visibility="{Binding MensajeAccion, Converter={StaticResource StringNotEmptyToVisibility}}"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="↻ Actualizar Módem" Style="{StaticResource PrimaryButton}" VerticalAlignment="Center"
+                        Command="{Binding SincronizarCommand}" IsEnabled="{Binding NoEstaCargando}"/>
+            </Grid>
+        </Border>
+
+        <!-- KPI Summary Cards -->
+        <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,14">
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="RED WI-FI (SSID)" FontSize="10" FontWeight="Bold" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBlock Text="{Binding WifiNombreRed}" FontSize="16" FontWeight="Bold" Foreground="#0F172A" Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="CONECTADOS AHORA" FontSize="10" FontWeight="Bold" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBlock Text="{Binding TotalConectados}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="EN LISTA BLANCA" FontSize="10" FontWeight="Bold" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBlock Text="{Binding TotalEnListaBlanca}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="NO REGISTRADOS" FontSize="10" FontWeight="Bold" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBlock Text="{Binding TotalDesconocidos}" FontSize="24" FontWeight="Bold" Foreground="#D97706" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="QUITADOS" FontSize="10" FontWeight="Bold" Foreground="{StaticResource MutedTextBrush}"/>
+                    <TextBlock Text="{Binding TotalQuitados}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource DangerBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Loading indicator -->
+        <ProgressBar Grid.Row="2" IsIndeterminate="True" Height="4" Margin="0,0,0,10"
+                     Visibility="{Binding EstaCargando, Converter={StaticResource BoolToVisibility}}"/>
+
+        <!-- Connected Devices DataGrid -->
+        <Border Grid.Row="3" Style="{StaticResource CardBorder}" Padding="0">
+            <DataGrid ItemsSource="{Binding DispositivosConectados}"
+                      AutoGenerateColumns="False" IsReadOnly="True"
+                      HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="#F1F5F9" BorderThickness="0"
+                      RowHeight="52" Background="White" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Foto" Width="62">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Width="36" Height="36" CornerRadius="18" Background="#E2E8F0" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True">
+                                    <Image Source="{Binding Foto, Converter={StaticResource BytesToImageConverter}}" Stretch="UniformToFill"/>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="2*" FontWeight="SemiBold"/>
+                    <DataGridTextColumn Header="Dirección MAC" Binding="{Binding DireccionMac}" Width="155" FontFamily="Consolas"/>
+                    <DataGridTextColumn Header="IP Actual" Binding="{Binding IpAddress}" Width="115" FontFamily="Consolas"/>
+                    <DataGridTextColumn Header="Interfaz" Binding="{Binding Interfaz}" Width="90"/>
+                    <DataGridTemplateColumn Header="Estado Lista Blanca" Width="190">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding EstadoColor}" CornerRadius="12" Padding="10,4" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding EstadoTexto}" Foreground="White" FontSize="11" FontWeight="SemiBold"/>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Acciones" Width="210">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="Autorizar" Style="{StaticResource SuccessButton}" Padding="10,5" FontSize="11" Margin="0,0,6,0"
+                                            Visibility="{Binding PuedeAutorizar, Converter={StaticResource BoolToVisibility}}"
+                                            Command="{Binding DataContext.AutorizarRowCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                    <Button Content="Quitar" Style="{StaticResource DangerButton}" Padding="10,5" FontSize="11"
+                                            Visibility="{Binding PuedeQuitar, Converter={StaticResource BoolToVisibility}}"
+                                            Command="{Binding DataContext.QuitarRowCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>
