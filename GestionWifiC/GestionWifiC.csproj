@@ -7,6 +7,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>Assets\logo.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>GestionWifiC</Product>
+    <Description>Aplicación de escritorio para gestión de módems Wi-Fi y dispositivos conectados</Description>
+    <Company>GestionWifiC</Company>
   </PropertyGroup>
 
   <ItemGroup>
